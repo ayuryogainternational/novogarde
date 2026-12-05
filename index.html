@@ -13,17 +13,644 @@
     content="Discover insurance solutions for motor, health, home, travel and business in Mauritius. Get personalised insurance guidance from Novogarde." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_MU" />
-  <meta property="og:image" content="/assets/novogarde-logo.png" />
-  <link rel="icon" type="image/png" href="/assets/novogarde-logo.png" />
-  <link rel="apple-touch-icon" href="/assets/novogarde-logo.png" />
+  <meta property="og:image" content="assets/novogarde-logo.png" />
+  <link rel="icon" type="image/png" href="assets/novogarde-logo.png" />
+  <link rel="apple-touch-icon" href="assets/novogarde-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/validation.js"></script>
+  <script defer src="js/enquiryService.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 
-<body class="bg-white text-[#062653] antialiased selection:bg-[#DDA52F]/25 selection:text-[#062653]">
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+<body>
+  <div class="page-shell">
+    <!-- ================================================================
+         Header & Navigation
+         ================================================================ -->
+    <header class="site-header">
+      <!-- Top Information Bar -->
+      <div class="top-bar">
+        <div class="container top-bar__inner">
+          <div class="top-bar__contacts">
+            <span class="top-bar__tagline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-xs icon-gold" aria-hidden="true">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Insurance Broker – Mauritius</span>
+            </span>
+
+            <span
+              id="topbar-phone-wrap"
+              data-icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-xs icon-gold" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>'
+            ></span>
+
+            <span
+              id="topbar-email-wrap"
+              data-icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-xs icon-gold" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>'
+            ></span>
+          </div>
+
+          <div class="social-links social-links--header" data-social-variant="header" aria-label="Social media links"></div>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <div class="main-nav-wrap">
+        <div class="container main-nav__inner">
+          <a href="#top" data-scroll-target="#top" class="brand-logo-link" aria-label="Novogarde Insurance Broker Home">
+            <img id="header-logo-img" src="assets/novogarde-logo.png" alt="Novogarde Insurance Broker" class="brand-logo-img" />
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#top" data-scroll-target="#top" data-nav-id="home" data-nav-target="#top" class="nav-link nav-link--active">Home</a>
+
+            <div id="desktop-insurance-dropdown" class="nav-dropdown">
+              <button
+                id="desktop-insurance-btn"
+                type="button"
+                aria-expanded="false"
+                aria-haspopup="true"
+                data-nav-id="insurance"
+                data-nav-target="#insurance-solutions"
+                class="nav-link"
+              >
+                <span>Insurance</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm nav-dropdown__chevron" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+
+              <div class="nav-dropdown__menu-wrap">
+                <div class="nav-dropdown__menu">
+                  <div class="nav-dropdown__header">
+                    <span class="nav-dropdown__heading">Insurance Categories</span>
+                    <button type="button" data-scroll-target="#insurance-solutions" class="nav-dropdown__view-all">View All</button>
+                  </div>
+                  <div id="desktop-insurance-list" class="nav-dropdown__list"></div>
+                </div>
+              </div>
+            </div>
+
+            <a href="#why-novogarde" data-scroll-target="#why-novogarde" data-nav-id="about" data-nav-target="#why-novogarde" class="nav-link">About Us</a>
+            <a href="#partners" data-scroll-target="#partners" data-nav-id="partners" data-nav-target="#partners" class="nav-link">Our Partners</a>
+            <a href="#contact" data-scroll-target="#contact" data-nav-id="contact" data-nav-target="#contact" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="nav-actions">
+            <button type="button" data-placeholder-modal="login" class="btn-login-desktop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-xs" style="color: var(--color-text-grey);" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Login</span>
+            </button>
+
+            <button type="button" data-scroll-target="#quote" class="btn-quote-header">Get a Quote</button>
+
+            <button
+              id="mobile-toggle-btn"
+              type="button"
+              aria-expanded="false"
+              aria-label="Open navigation menu"
+              class="mobile-toggle-btn"
+            >
+              <span id="mobile-toggle-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+                  <line x1="4" x2="20" y1="12" y2="12"></line>
+                  <line x1="4" x2="20" y1="6" y2="6"></line>
+                  <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated Mobile Navigation Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+          <nav class="container mobile-drawer__nav" aria-label="Mobile navigation">
+            <div class="mobile-drawer__list">
+              <a href="#top" data-scroll-target="#top" class="mobile-nav-link">Home</a>
+
+              <div>
+                <button
+                  id="mobile-insurance-trigger"
+                  type="button"
+                  aria-expanded="false"
+                  class="mobile-accordion-trigger"
+                >
+                  <span>Insurance</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+                <div id="mobile-submenu-grid" class="mobile-submenu-grid" aria-hidden="true">
+                  <div class="mobile-submenu-inner">
+                    <div id="mobile-insurance-list" class="mobile-submenu-list"></div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#why-novogarde" data-scroll-target="#why-novogarde" class="mobile-nav-link">About Us</a>
+              <a href="#partners" data-scroll-target="#partners" class="mobile-nav-link">Our Partners</a>
+              <a href="#contact" data-scroll-target="#contact" class="mobile-nav-link">Contact</a>
+            </div>
+
+            <div class="mobile-drawer__footer">
+              <button type="button" data-placeholder-modal="login" class="btn-login-mobile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm" style="color: var(--color-text-grey);" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Login (Coming Soon)</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==============================================================
+           Hero Section
+           ============================================================== -->
+      <section id="top" class="hero-section" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-xs icon-gold" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+              </svg>
+              <span>Insurance Brokerage – Mauritius</span>
+            </div>
+
+            <h1 id="hero-heading" class="hero-title">
+              Insurance Made Simple.
+              <span>Protection Made Personal.</span>
+            </h1>
+
+            <p class="hero-description">
+              Discover smarter insurance solutions for your car, home, health,
+              travel and business. Novogarde helps you find the right protection
+              with trusted guidance and personalised service.
+            </p>
+
+            <div class="hero-cta-group">
+              <button type="button" data-scroll-target="#quote" class="btn-primary-gold">
+                <span>Request a Quote</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+              <button type="button" data-scroll-target="#insurance-solutions" class="btn-secondary-outline">
+                <span>Compare Insurance</span>
+              </button>
+            </div>
+
+            <ul class="hero-highlights" aria-label="Key brokerage highlights">
+              <li class="hero-highlights__item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hero-highlights__icon" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <span>Personalised Insurance Advice</span>
+              </li>
+              <li class="hero-highlights__item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hero-highlights__icon" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <span>Multiple Insurance Options</span>
+              </li>
+              <li class="hero-highlights__item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hero-highlights__icon" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <span>Dedicated Broker Support</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-card">
+              <div class="hero-card__img-wrap">
+                <img
+                  id="hero-main-img"
+                  src="assets/insurance-hero.png"
+                  alt="Family reviewing insurance protection options together on a laptop at home"
+                  class="hero-card__img"
+                  loading="eager"
+                />
+              </div>
+              <div class="hero-card__caption">
+                <span class="hero-card__caption-title">Personal &amp; Business Protection Advisory</span>
+                <span class="hero-card__caption-badge">
+                  <span class="hero-card__dot" aria-hidden="true"></span>
+                  Tailored to Mauritius needs
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           Insurance Categories Section
+           ============================================================== -->
+      <section id="insurance-solutions" class="section-grey" aria-labelledby="insurance-solutions-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge section-badge--navy">Coverage Categories</span>
+            <h2 id="insurance-solutions-heading" class="section-title">Explore Insurance Solutions</h2>
+            <p class="section-subtitle">
+              Find the protection you need with insurance solutions designed
+              around your lifestyle and business.
+            </p>
+          </div>
+
+          <div id="categories-grid" class="categories-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           Multi-Step Quote Form Section
+           ============================================================== -->
+      <section id="quote" class="section-white" aria-labelledby="quote-heading">
+        <div class="container container--narrow-5xl">
+          <div class="section-header">
+            <span class="section-badge section-badge--gold">Quick Insurance Quotation</span>
+            <h2 id="quote-heading" class="section-title">Get Your Insurance Quote</h2>
+            <p class="section-subtitle">
+              Tell us what you need. Our team will help you explore suitable
+              insurance options.
+            </p>
+          </div>
+
+          <div class="quote-card">
+            <div class="quote-progress">
+              <nav aria-label="Quotation form progress">
+                <ol id="quote-progress-list" class="quote-progress__list"></ol>
+              </nav>
+            </div>
+            <div id="quote-body" class="quote-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           Why Novogarde Section
+           ============================================================== -->
+      <section id="why-novogarde" class="section-grey" aria-labelledby="why-novogarde-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge section-badge--navy">The Novogarde Advantage</span>
+            <h2 id="why-novogarde-heading" class="section-title">Why Choose Novogarde?</h2>
+            <p class="section-subtitle">
+              Dedicated insurance brokerage support built around clarity, choice,
+              and responsive personal service.
+            </p>
+          </div>
+
+          <div id="why-grid" class="why-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           How It Works Section
+           ============================================================== -->
+      <section id="how-it-works" class="section-white" aria-labelledby="how-it-works-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge section-badge--gold">Simple 4-Step Process</span>
+            <h2 id="how-it-works-heading" class="section-title">How It Works</h2>
+            <p class="section-subtitle">
+              From selecting your coverage type to choosing a suitable policy, our
+              process keeps every step straightforward.
+            </p>
+          </div>
+
+          <div class="steps-wrapper">
+            <div class="steps-connector" aria-hidden="true"></div>
+            <div id="steps-grid" class="steps-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           Partners Section
+           ============================================================== -->
+      <section id="partners" class="section-grey" aria-labelledby="partners-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge section-badge--navy">Insurer Network</span>
+            <h2 id="partners-heading" class="section-title">Our Insurance Partners</h2>
+            <p class="section-subtitle">
+              We work towards connecting customers with suitable insurance
+              solutions through insurance provider partnerships.
+            </p>
+          </div>
+
+          <div id="partners-grid" class="partners-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           Testimonials Carousel Section
+           ============================================================== -->
+      <section id="testimonials" class="section-white" aria-labelledby="testimonials-heading">
+        <div class="container">
+          <div class="testimonials-top">
+            <div class="testimonials-heading-wrap">
+              <span class="section-badge section-badge--gold">Sample Feedback – Development Preview</span>
+              <h2 id="testimonials-heading" class="section-title">What Our Customers Say</h2>
+              <p class="testimonials-subtitle">
+                Sample review cards shown for layout demonstration until verified
+                client feedback is published.
+              </p>
+            </div>
+
+            <div class="carousel-controls">
+              <button id="testimonial-prev-btn" type="button" aria-label="Previous testimonial" class="carousel-arrow-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button id="testimonial-next-btn" type="button" aria-label="Next testimonial" class="carousel-arrow-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="testimonials-grid"
+            class="testimonials-grid"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Customer testimonials"
+          ></div>
+
+          <div id="testimonials-dots" class="carousel-dots" role="tablist" aria-label="Select testimonial slide"></div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           CTA Banner
+           ============================================================== -->
+      <section class="cta-banner" aria-labelledby="cta-heading">
+        <div class="container cta-banner__inner">
+          <div class="cta-banner__content">
+            <div class="cta-banner__pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>Personalised Brokerage Guidance</span>
+            </div>
+            <h2 id="cta-heading" class="cta-banner__title">Your Protection Starts Here.</h2>
+            <p class="cta-banner__desc">
+              Let us help you explore insurance solutions that suit your needs.
+            </p>
+          </div>
+
+          <button type="button" data-scroll-target="#quote" class="btn-cta-banner">
+            <span>Get Your Free Quote</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           FAQ Section
+           ============================================================== -->
+      <section id="faq" class="section-grey" aria-labelledby="faq-heading">
+        <div class="container container--narrow-4xl">
+          <div class="section-header">
+            <span class="section-badge section-badge--navy">Common Questions</span>
+            <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">
+              Clear answers about working with an insurance broker and requesting
+              quotations in Mauritius.
+            </p>
+          </div>
+
+          <div id="faq-list" class="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           Contact Section
+           ============================================================== -->
+      <section id="contact" class="section-white" aria-labelledby="contact-heading">
+        <div class="container contact-grid">
+          <div class="contact-info-col">
+            <span class="section-badge section-badge--gold">Contact Novogarde</span>
+            <h2 id="contact-heading" class="contact-heading">Let&apos;s Talk About Your Insurance Needs</h2>
+            <p class="contact-intro">
+              Have a question about coverage options, renewals, or business
+              protection in Mauritius? Send us a message using the form and our
+              team will respond as soon as channels are active.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-info-card">
+                <div class="contact-info-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-info-card__label">Telephone</p>
+                  <p id="contact-phone-value" class="contact-info-card__value">Phone number pending configuration</p>
+                </div>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-info-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-info-card__label">Email Address</p>
+                  <p id="contact-email-value" class="contact-info-card__value">Email address pending configuration</p>
+                </div>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-info-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-info-card__label">Office Address</p>
+                  <p id="contact-address-value" class="contact-info-card__value">Mauritius office address pending configuration</p>
+                </div>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-info-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-info-card__label">Business Hours</p>
+                  <p id="contact-hours-value" class="contact-info-card__value">Business hours pending configuration</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-social-row">
+              <span class="contact-social-label">Connect:</span>
+              <div class="social-links social-links--contact" data-social-variant="contact" aria-label="Social media links"></div>
+            </div>
+          </div>
+
+          <div class="contact-form-col">
+            <div id="contact-form-card" class="contact-form-card"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         Footer
+         ================================================================ -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="footer-grid">
+          <div class="footer-col--brand">
+            <a href="#top" data-scroll-target="#top" class="brand-logo-link" aria-label="Novogarde Insurance Broker Home">
+              <img id="footer-logo-img" src="assets/novogarde-footer-logo.png" alt="Novogarde Insurance Broker" class="footer-logo-img" />
+            </a>
+            <p class="footer-about">
+              Novogarde is an insurance brokerage focused on helping individuals,
+              families, and businesses in Mauritius explore suitable protection
+              options with personalised guidance.
+            </p>
+            <div class="footer-social">
+              <div class="social-links social-links--footer" data-social-variant="footer" aria-label="Social media links"></div>
+            </div>
+          </div>
+
+          <div class="footer-col--solutions">
+            <h3 class="footer-col-title">Insurance Solutions</h3>
+            <ul id="footer-categories-list" class="footer-link-list"></ul>
+          </div>
+
+          <div class="footer-col--links">
+            <h3 class="footer-col-title">Quick Links</h3>
+            <ul class="footer-link-list">
+              <li><a href="#top" data-scroll-target="#top" class="footer-link">Home</a></li>
+              <li><a href="#insurance-solutions" data-scroll-target="#insurance-solutions" class="footer-link">Insurance</a></li>
+              <li><a href="#why-novogarde" data-scroll-target="#why-novogarde" class="footer-link">About Us</a></li>
+              <li><a href="#partners" data-scroll-target="#partners" class="footer-link">Our Partners</a></li>
+              <li><a href="#contact" data-scroll-target="#contact" class="footer-link">Contact</a></li>
+              <li><a href="#faq" data-scroll-target="#faq" class="footer-link">FAQ</a></li>
+              <li><a href="#quote" data-scroll-target="#quote" class="footer-link footer-link--highlight">Get a Quote</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col--contact">
+            <h3 class="footer-col-title">Contact Information</h3>
+            <ul class="footer-contact-list">
+              <li class="footer-contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-contact-icon" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span id="footer-phone-value">Phone number pending configuration</span>
+              </li>
+              <li class="footer-contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-contact-icon" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span id="footer-email-value">Email address pending configuration</span>
+              </li>
+              <li class="footer-contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-contact-icon" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span id="footer-address-value">Mauritius office address pending configuration</span>
+              </li>
+              <li class="footer-contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-contact-icon" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="footer-hours-value">Business hours pending configuration</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="footer-year">2026</span> Novogarde Insurance Broker. All rights reserved.</p>
+          <div class="footer-legal-links">
+            <button type="button" data-placeholder-modal="privacy" class="footer-legal-btn">Privacy Policy</button>
+            <button type="button" data-placeholder-modal="terms" class="footer-legal-btn">Terms and Conditions</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================================================================
+       Placeholder Modal
+       ================================================================== -->
+  <div
+    id="placeholder-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="placeholder-modal-title"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header__left">
+          <div class="modal-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+          </div>
+          <div>
+            <span id="placeholder-modal-badge" class="modal-badge hidden"></span>
+            <h3 id="placeholder-modal-title" class="modal-title"></h3>
+          </div>
+        </div>
+        <button id="placeholder-modal-close" type="button" aria-label="Close modal" class="modal-close-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p id="placeholder-modal-description" class="modal-description"></p>
+      <div class="modal-actions">
+        <button id="placeholder-modal-confirm" type="button" class="modal-confirm-btn">Got it</button>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>
